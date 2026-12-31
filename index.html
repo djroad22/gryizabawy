@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Gry imprezowe DJ Road</title>
+<meta name="description" content="Wybierz gry na swoją imprezę z DJ Road i wyślij nam gotową listę.">
+<meta property="og:title" content="Gry imprezowe DJ Road">
+<meta property="og:description" content="Wybierz gry na swoją imprezę i wyślij nam gotową listę.">
+<meta name="theme-color" content="#120d12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23120d12'/%3E%3Cpath d='M12 23V9l11-3v14' fill='none' stroke='%23ff4f9e' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='9.5' cy='23' r='3' fill='%23ff4f9e'/%3E%3Ccircle cx='20.5' cy='20' r='3' fill='%23ff4f9e'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Tilt+Neon&display=swap">
+<style>
+:root{--wall:#120d12;--brick:#1b141b;--sheet:#1a131a;--line:#3a2c39;--ink:#fbf3f4;--dim:#c9b8c3;--pink:#ff4f9e;--cyan:#41dfff;--gold:#ffd34d;--fire:#ff7240}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--wall)}
+body{margin:0;color-scheme:dark;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+body:has(dialog[open]){overflow:hidden}
+h1,h2,h3{font-family:"Tilt Neon",Figtree,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+.sz{--c:var(--pink);--d:var(--cyan)}.st{--c:var(--cyan);--d:var(--pink)}.sh{--c:var(--gold);--d:#fff4dc}.co{--c:var(--fire);--d:var(--gold)}
+.bricks{background-color:var(--wall);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cg fill='%231b141b'%3E%3Crect x='1' y='1' width='94' height='22' rx='1'/%3E%3Crect x='-47' y='25' width='94' height='22' rx='1'/%3E%3Crect x='49' y='25' width='94' height='22' rx='1'/%3E%3C/g%3E%3C/svg%3E")}
+.neon{display:block;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.neon g{stroke:var(--c)}.neon .b{stroke:var(--d)}
+.neon .h1{stroke-width:13;opacity:.13}.neon .h2{stroke-width:7;opacity:.3}
+.neon .t{stroke-width:2.8;stroke:color-mix(in srgb,var(--c) 58%,#fff)}.neon .t .b{stroke:color-mix(in srgb,var(--d) 58%,#fff)}
+.main{border:0;border-radius:999px;background:var(--pink);color:#23000f;font-weight:700;min-height:50px;padding:10px 24px}
+.main:hover{background:#ff76b4}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#2a1f29}
+.seg button{border:0;border-radius:999px;background:none;min-height:44px;padding:6px 18px;font-weight:600;color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#1a0f17}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="bricks">
+
+<style>
+.wall{min-height:100vh}
+header{padding:clamp(28px,5vw,60px) max(4vw,16px) clamp(22px,3vw,34px);background:radial-gradient(60% 120% at 12% 0,rgb(255 79 158/.3),transparent 70%),radial-gradient(50% 110% at 92% 10%,rgb(65 223 255/.2),transparent 70%)}
+header>div{max-width:1240px;margin:auto}
+.logo{font:400 21px/1 "Tilt Neon",Figtree,sans-serif;color:#c9f6ff;text-shadow:0 0 14px var(--cyan)}
+h1{font-size:clamp(36px,6.4vw,64px);margin:18px 0 12px;color:#ffe3ef;text-shadow:0 0 4px var(--pink),0 0 26px var(--pink),0 0 60px rgb(255 79 158/.6);max-width:15ch}
+header p{max-width:54ch;font-size:17px;color:#eadde4}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:24px}
+.chips{display:flex;flex-wrap:wrap;gap:4px 20px}
+.chips button{border:0;background:none;min-height:44px;padding:4px 0;font-weight:600;color:var(--dim);border-bottom:3px solid transparent}
+@media(max-width:480px){.chips{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:6px}.chips button{font-size:15px}}
+.chips button[aria-pressed=true]{color:#fff;border-color:var(--c,#fff)}
+</style>
+<div class="wall">
+<header><div>
+  <div class="logo">DJ Road</div>
+  <h1>Wybierz gry na swoją imprezę</h1>
+  <p>Kliknij neon, żeby poznać zasady. Dodaj gry, które Wam pasują, i wyślij nam gotową listę. Szczegóły dogadamy.</p>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Wersja gier" id="mode"><button data-v="a">Z alkoholem 18+</button><button data-v="b">Bez alkoholu</button></div>
+    <div class="chips" role="group" aria-label="Rodzaj gier" id="chips"></div>
+  </div>
+</div></header>
+
+<style>
+main{max-width:1320px;margin:auto;padding:8px max(2vw,8px) 40px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.card{position:relative;border-radius:14px;background:radial-gradient(75% 60% at 50% 34%,color-mix(in srgb,var(--c) 26%,transparent),transparent)}
+.card>.open{display:flex;flex-direction:column;width:100%;height:100%;border:0;border-radius:14px;background:none;text-align:left;padding:22px 14px 16px}
+.card>.open:hover{background:color-mix(in srgb,var(--c) 13%,transparent)}
+.card .neon{width:min(78%,190px);margin:0 auto 20px}
+.card .open>span{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px;width:100%}
+.card h3{font-size:clamp(19px,2.2vw,25px)}
+.card small{display:block;font-size:14px;line-height:1.4;color:var(--dim);white-space:pre-line;min-height:42px;padding-right:50px;align-content:end}
+.add{position:absolute;right:10px;bottom:10px;width:46px;height:46px;border-radius:50%;border:2px solid var(--c);background:var(--wall);color:var(--c);display:grid;place-items:center;padding:0}
+.add svg{width:20px;height:20px;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.add .y,.on .add .n{display:none}.on .add .y{display:block}
+.on.card{background:var(--c);color:#190b12}
+.on.card small{color:#190b12}
+.on .neon .t,.on .neon .t .b{stroke:#190b12;stroke-width:3.4}.on .neon .h1,.on .neon .h2{opacity:0}
+.on .add{background:#190b12;border-color:#190b12}
+footer{max-width:1240px;margin:auto;padding:8px 16px 40px;color:var(--dim);font-size:15px}
+footer p{max-width:68ch}
+footer a{color:var(--ink)}
+</style>
+<main><ul class="grid" id="grid"></ul></main>
+<footer><p>Wersje z alkoholem są tylko dla pełnoletnich. W każdej grze można w dowolnej chwili przejść na wersję bez alkoholu, a kierowcy grają w niej od początku. Pytania? Piszcie na Instagramie: <a href="https://www.instagram.com/dj_road22/" target="_blank" rel="noopener">@dj_road22</a></p></footer>
+</div>
+
+<style>
+.dock{position:fixed;inset:auto 0 0;z-index:5;background:var(--ink);color:#1a0f17;padding:10px max(4vw,16px)}
+.dock div{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.dock b{font-size:17px;line-height:1.25}
+.dock .main{background:#1a0f17;color:#fff;flex:none}
+</style>
+<div class="dock" id="dock" hidden><div><b id="count" aria-live="polite"></b><button class="main" id="showList">Zobacz listę</button></div></div>
+
+<style>
+dialog{border:0;padding:0;margin:auto;width:min(720px,100%);max-width:100%;max-height:min(920px,94dvh);background:var(--sheet);color:var(--ink);border-radius:20px;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(8 4 8/.82)}
+@media(max-width:640px){dialog{height:100dvh;max-height:100dvh;border-radius:0}}
+.x{position:sticky;top:10px;float:right;margin:10px 10px -56px 0;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:#fbf3f4;color:#1a0f17;display:grid;place-items:center}
+.x svg{width:18px;height:18px;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.top{padding:30px 20px 26px;display:grid;justify-items:center;text-align:center;gap:18px}
+.top .neon{width:min(46%,200px)}
+.top h2{font-size:clamp(32px,6vw,44px);color:color-mix(in srgb,var(--c) 22%,#fff);text-shadow:0 0 22px var(--c)}
+.top p{max-width:46ch;font-size:17px}
+.lit{background-image:radial-gradient(70% 80% at 50% 25%,color-mix(in srgb,var(--c) 34%,transparent),transparent),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Cg fill='%231b141b'%3E%3Crect x='1' y='1' width='94' height='22' rx='1'/%3E%3Crect x='-47' y='25' width='94' height='22' rx='1'/%3E%3Crect x='49' y='25' width='94' height='22' rx='1'/%3E%3C/g%3E%3C/svg%3E")}
+.in{padding:22px clamp(18px,5vw,40px) 28px;display:grid;gap:22px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0}
+dt{color:var(--dim)}dd{margin:0;font-weight:600}
+ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+ol li{counter-increment:s;padding-left:46px;position:relative;font-size:17px}
+ol li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--c);color:#190b12;font-weight:700;display:grid;place-items:center}
+.in h3{font-size:22px;margin-bottom:6px}
+.note{color:var(--dim)}
+.sk{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}.sk b{display:block;font-size:17px;color:var(--c)}
+.act{position:sticky;bottom:0;background:var(--sheet);padding:12px clamp(18px,5vw,40px) 16px;display:flex;gap:10px;border-top:1px solid var(--line)}
+.act .main{flex:1;background:var(--c)}.act .main.rm{background:#3a2c39;color:#fff}
+.act .nx{border:2px solid var(--line);background:none;border-radius:999px;min-height:50px;padding:8px 18px;font-weight:600}
+</style>
+<dialog id="game" aria-labelledby="gName"></dialog>
+
+<style>
+#list .in{padding-top:30px}
+#list h2{font-size:34px;padding-right:56px}
+#picks{list-style:none;margin:0;padding:0}
+#picks li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+#picks b{font-size:17px;line-height:1.3}
+#picks button{border:0;border-radius:999px;background:#33262f;min-height:44px;padding:4px 14px;font-size:14px;font-weight:600}
+#picks .del{width:44px;padding:0;display:grid;place-items:center}
+#picks .del svg{width:14px;height:14px;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.f label,.msg label{display:grid;gap:5px;font-weight:600;font-size:15px}
+.f .full{grid-column:1/-1}
+input,textarea{width:100%;border:1px solid #5a4658;border-radius:10px;background:#0f0a0f;padding:11px 12px;min-height:48px;font-size:16px;font-weight:400}
+#msg{min-height:190px;resize:vertical;line-height:1.5}
+.send{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.send a{color:#fff;font-weight:600;min-height:50px;display:inline-flex;align-items:center;padding:8px 20px;border:2px solid var(--line);border-radius:999px;text-decoration:none}
+</style>
+<dialog id="list" aria-labelledby="lName">
+  <button class="x" data-close aria-label="Zamknij"><svg viewBox="0 0 20 20"><path d="M3 3 17 17M17 3 3 17"/></svg></button>
+  <div class="in">
+    <h2 id="lName">Wasz zestaw</h2>
+    <ul id="picks"></ul>
+    <div class="f">
+      <label>Imię<input id="fName" autocomplete="given-name"></label>
+      <label>Data imprezy<input id="fDate" type="date"></label>
+      <label>Ile osób<input id="fPpl" inputmode="numeric"></label>
+      <label class="full">Uwagi<input id="fNote" placeholder="np. kilku kierowców, mała sala"></label>
+    </div>
+    <div class="msg"><label>Gotowa wiadomość<textarea id="msg" readonly></textarea></label></div>
+    <div class="send"><button class="main" id="copy">Kopiuj wiadomość</button><a href="https://www.instagram.com/dj_road22/" target="_blank" rel="noopener">Otwórz nasz Instagram</a></div>
+    <p id="copied" aria-live="polite" class="note">Skopiuj wiadomość i wklej ją nam na Instagramie albo tam, gdzie już piszemy.</p>
+  </div>
+</dialog>
+
+<script>
+{
+/* W tekstach {x|y}: x = wersja z alkoholem, y = wersja bez alkoholu */
+const CATS={sz:'Sztafety',st:'Przy stole',co:'Combo',sh:'Show'};
+const G=[
+{id:'flip-cup',k:'sz',n:'Flip Cup',s:'Sztafeta stołowa',p:'8–16 osób',m:'10 min',
+ l:'Król imprezowych wyścigów: wypij, postaw kubek na krawędzi i obróć go jednym ruchem.',
+ r:'długi stół, plastikowe kubki, {piwo albo drinki|sok, cola albo woda}',
+ z:['Dwie drużyny stają naprzeciwko siebie po dwóch stronach stołu. Każdy ma przed sobą plastikowy kubek z taką samą ilością {piwa lub drinka|soku, coli lub wody}.','Na sygnał pierwsze osoby z obu drużyn piją do dna i stawiają pusty kubek na krawędzi stołu, tak żeby lekko wystawał.','Uderzając palcami w wystający spód, trzeba obrócić kubek w powietrzu, żeby wylądował na blacie do góry dnem.','Dopiero gdy się uda, pije i obraca następna osoba w rzędzie.'],
+ w:'Drużyna, która pierwsza odwróci wszystkie swoje kubki.',
+ i:'<path d="M20 82 26 54H44L50 82Z"/><g transform="rotate(38 84 34)"><path d="M72 20 78 48H92L98 20Z"/></g><g class="b"><path d="M8 88H112"/><path d="M58 76C56 56 58 40 64 30M57 37 65 28 69 39"/></g>'},
+{id:'helikopter',k:'sz',n:'{Pijany Helikopter|Helikopter}',s:'Dizzy Bat',p:'6–12 osób',m:'10 min',
+ l:'Test na błędnik. Dziesięć obrotów wokół kija i powrót prostą drogą, która nagle przestaje być prosta.',
+ r:'kij od miotły albo mop, stół, {shoty|shoty z soku}, sporo wolnego miejsca',
+ z:['Dwie drużyny ustawiają się po jednej stronie sali, a po drugiej stoi stół z {shotami|shotami z soku}.','Pierwsza osoba biegnie do stołu i wypija {shota|swój sok}.','Opiera czoło na końcu kija, drugi koniec trzyma na podłodze i robi 10 szybkich obrotów dookoła.','Puszcza kij, wraca do drużyny i przybija piątkę następnej osobie.'],
+ w:'Drużyna, w której pierwsza wszyscy wrócą na start.',
+ u:'Trasa musi być pusta: bez krzeseł, szkła i schodów. Przy mecie ktoś łapie wracających.',
+ i:'<circle cx="60" cy="21" r="15"/><path d="M52 16 57 21M57 16 52 21M63 16 68 21M68 16 63 21M54 29Q60 25 66 29"/><g class="b"><path d="M60 38V92M46 92H74"/></g><path d="M84 46C100 52 92 62 60 62S20 54 34 47M78 38 86 47 75 52M82 70C92 76 82 82 60 82S30 76 38 70"/>'},
+{id:'bez-trzymanki',k:'sz',n:'Sztafeta bez trzymanki',s:'T-Rex Relay',p:'8–16 osób',m:'10 min',
+ l:'Ręce za plecami, kubek w zęby i do dna. Jak T-Rex, tylko z gorszą koordynacją.',
+ r:'stół, plastikowe kubki do połowy pełne {piwa lub drinka|soku lub coli}',
+ z:['Przed każdą drużyną stoi rząd plastikowych kubków napełnionych do połowy. Wszyscy trzymają ręce splecione za plecami.','Pierwsza osoba podbiega do stołu, łapie kubek samymi zębami i wargami, przechyla głowę i wypija.','Pusty kubek odstawia na stół, dalej bez rąk. Stuknięcie o blat to znak dla następnej osoby.','Kto odruchowo pomoże sobie ręką, ma karę: panowie robią 10 pompek, a panie 10 przysiadów. Potem powtarza swoją kolejkę.'],
+ w:'Drużyna, która pierwsza opróżni cały swój rząd.',
+ u:'Tylko plastikowe kubki, bez szkła.',
+ i:'<path d="M6 66C22 70 34 60 41 47 46 38 46 30 46 22 46 12 53 7 63 7H82C89 7 92 11 92 17V25H72M92 32H70C70 44 72 54 66 64 62 70 60 74 60 80V91H70M46 74V91H36C36 80 30 74 20 74 14 74 9 71 6 66"/><path d="M61 17V18"/><path d="M69 45 78 46 79 52"/><g class="b"><path d="M90 40 94 66H108L112 40ZM92 50H110"/></g>'},
+{id:'saper-na-slepo',k:'sz',n:'{Alko-Saper na ślepo|Saper na ślepo}',s:'Pole minowe',p:'6–12 osób',m:'15 min',
+ l:'Zaufanie i darcie gardła. Zawodnik nic nie widzi, a drużyna prowadzi go przez trzy checkpointy.',
+ r:'nieprzezroczyste opaski, buty, zmięte gazety, puste puszki, 3 plastikowe kubki na drużynę (ten z przepitką w innym kolorze), {drinki i przepitka|woda z kwaskiem cytrynowym i słodki sok}',
+ z:['Na środku sali rozrzucacie przeszkody i ustawiacie po 3 kubki na drużynę. To checkpointy: w dwóch jest {drink z alkoholem, a w jednym przepitka|kwaśna woda, a w jednym słodki sok na przepitkę}.','Drużyna widzi, co gdzie stoi, i mądrze ustala trasę: który kubek najpierw i kiedy zawodnik dostanie przepitkę.','Pierwszy zawodnik zakłada opaskę na oczy. Drużyna zostaje na linii startu i prowadzi go samym głosem: „krok w lewo”, „podnieś prawą nogę”.','Zawodnik musi zdobyć wszystkie 3 kubki, każdy wypić na ślepo i wrócić na start. Kubki napełniacie od nowa i rusza następna osoba.','Kto kopnie jakikolwiek przedmiot, wraca do ostatniego zdobytego kubka. Jeśli nie ma jeszcze żadnego, zaczyna od linii startu.'],
+ w:'Drużyna, która pierwsza przeprowadzi wszystkich przez pole minowe.',
+ u:'Na podłodze tylko miękkie rzeczy i plastik, żadnego szkła. Jedna osoba idzie obok i pilnuje zawodnika.',
+ i:'<circle cx="56" cy="48" r="34"/><circle cx="56" cy="68" r="6"/><g class="b"><path d="M25 34H87M23 50H89M88 42 106 30M88 42 108 52"/></g>'},
+{id:'trojnogi-maraton',k:'sz',n:'Trójnogi maraton',s:'Do wodopoju',p:'8–16 osób',m:'10 min',
+ l:'Dwie osoby, trzy nogi, jeden cel. Kto się nie dogada, ten leży.',
+ r:'szaliki, sznurki albo paski, stół, {shoty lub kubki z piwem|kubki z sokiem}',
+ z:['W każdej drużynie dobieracie się w pary. Para staje obok siebie i wiąże stykające się nogi: prawą jednej osoby z lewą drugiej.','Po drugiej stronie sali stoi stół z {shotami lub kubkami z piwem|kubkami z sokiem}.','Na sygnał pierwsza para z każdej drużyny biegnie albo kuśtyka do stołu. Oboje wypijają swoją porcję, wracają i przybijają piątkę następnej parze.','Upadek po drodze oznacza powrót na linię startu.'],
+ w:'Drużyna, której wszystkie pary pierwsze zaliczą trasę.',
+ u:'Wiążcie luźno i miękkim materiałem, tak żeby dało się szybko uwolnić nogę.',
+ i:'<path d="M38 8 22 86H8M50 8 55 86H42"/><g class="b"><path d="M46 50C54 45 66 45 74 50M46 60C54 65 66 65 74 60M46 50V60M74 50V60M60 63 52 76M60 63 69 75"/></g><path d="M70 8 65 86H78M82 8 98 86H112"/>'},
+{id:'saper',k:'st',n:'{Wódczany Saper|Kwaśny Saper}',s:'Blef na punkty',p:'6–20 osób',m:'10 min',
+ l:'Jedna osoba pije, druga drużyna zgaduje: czysto czy mina? Punkty zbiera ten, kto lepiej blefuje.',
+ r:'20 kieliszków, stół, woda, {wódka|woda z kwaskiem cytrynowym (łyżeczka na szklankę)}',
+ z:['Ktoś neutralny nalewa każdej drużynie rząd 10 kieliszków: w części jest woda, w części {czysta wódka|kwaśna woda}. Nikomu nie mówi, ile jest których.','Drużyny stają naprzeciwko siebie. Z pierwszej wychodzi jedna osoba, staje na wprost rywali i wypija kieliszek z pokerową twarzą.','Druga drużyna zgaduje, czy kieliszek był czysty, czyli z samą wodą. Potem zawodnik zdradza, co wypił.','Jeśli rywale zgadli, drużyna zawodnika nie dostaje punktu. Jeśli się pomylili, punkt jest jej.','Teraz zamiana: pije osoba z drugiej drużyny, a zgaduje pierwsza. I tak na zmianę, aż skończą się kieliszki.','Przegrana drużyna wykonuje karę wymyśloną przez solenizanta.'],
+ w:'Drużyna, która zbierze więcej punktów.',
+ u:'Przy mniejszych drużynach ustawcie krótszy rząd, najlepiej jeden kieliszek na osobę.',
+ i:'<path d="M32 12 42 90H78L88 12Z"/><g class="b"><path d="M36 34H84"/></g><circle cx="60" cy="62" r="11"/><path d="M60 51V45M60 73V79M49 62H45M71 62H75M52 54 49 51M68 54 71 51M52 70 50 73M68 70 70 73"/>'},
+{id:'ruletka',k:'st',n:'Rosyjska Ruletka',s:'Barman płacze',p:'6 graczy + widownia',m:'10 min',
+ l:'Sześć identycznych kieliszków i jeden pechowy. Wygrywa ten, kto się nie skrzywi.',
+ r:'tacka, 6 identycznych kieliszków, woda, {wódka|woda z kwaskiem cytrynowym (łyżeczka na szklankę)}',
+ z:['Barman wychodzi z sali i nalewa do pięciu kieliszków wodę, a do jednego {czystą wódkę|kwaśną wodę}.','Każdy gracz bierze jeden kieliszek. Na „trzy-cztery” wszyscy piją do dna.','Nikt nie może się skrzywić. Trzeba utrzymać idealnie pokerową twarz.','Reszta grupy typuje, kto dostał {wódkę|kwaśny kieliszek}. Jeśli trafi, zdemaskowany pije karnego {shota|kwaśnego shota}.','Jeśli pechowiec wszystkich oszuka, rozdaje dwa karne {shoty|kwaśne shoty} dowolnym osobom.'],
+ w:'Każdy, kto utrzyma twarz.',
+ u:'{Wersja dla hardkorów: pięć wódek i jedna woda. Wtedy szukacie osoby, która trafiła na wodę.|Trudniejsza wersja: pięć kwaśnych i jedna woda. Wtedy szukacie osoby, która trafiła na wodę.}',ul:'Wariant',
+ i:'<circle cx="60" cy="50" r="42"/><circle cx="60" cy="50" r="5"/><circle cx="60" cy="24" r="9"/><circle cx="37.5" cy="37" r="9"/><circle cx="37.5" cy="63" r="9"/><circle cx="60" cy="76" r="9"/><circle cx="82.5" cy="63" r="9"/><g class="b"><circle cx="82.5" cy="37" r="9"/><circle cx="82.5" cy="37" r="3"/></g>'},
+{id:'titanic',k:'st',n:'Titanic',s:'Głębia oceanu',p:'3–8 osób',m:'10 min',
+ l:'Precyzja i trzęsące się ręce. Każda kropla przybliża statek do dna.',
+ r:'duża szklanka, kieliszek, sok, {wódka|sok z cytryny}',
+ z:['Na środku stołu stoi duża szklanka do połowy pełna soku. Do środka delikatnie wkładacie pusty kieliszek, tak żeby pływał.','Po kolei dolewacie do pływającego kieliszka {czystą wódkę|sok z cytryny}. Można wlać kropelkę, można zaryzykować i wlać więcej.','Z każdym dolaniem kieliszek jest cięższy i zanurza się coraz głębiej.','Osoba, po której dolaniu statek zatonie, wyławia kieliszek bez użycia rąk i wypija {miks soku z wódką|kwaśny miks} z całej szklanki.'],
+ w:'Wszyscy, po których statek dalej pływa.',
+ i:'<path d="M22 8 32 92H88L98 8"/><g class="b"><path d="M27 48Q33 41 39 48T51 48M75 48Q81 41 87 48L93 48"/></g><g transform="rotate(17 62 48)"><path d="M49 22 54 70H72L77 22Z"/></g><path d="M44 80V80.1M82 76V76.1M78 66V66.1"/>'},
+{id:'czerwone-czarne',k:'st',n:'Czerwone czy Czarne',s:'Szybkie kasyno',p:'4–10 osób',m:'10 min',
+ l:'Jedna karta, jedno pytanie, szybki wyrok.',
+ r:'talia kart, {shoty|kwaśne shoty, np. z soku z cytryny}',
+ z:['Krupierem jest DJ. Trzyma talię i pyta każdego po kolei: „Czerwone czy czarne?”.','Gracz typuje, a krupier odkrywa wierzchnią kartę.','Kto zgadł, przechodzi do następnej rundy. Kto nie zgadł, pije {shota|kwaśnego shota} i odpada.','W kolejnych rundach pytanie brzmi: „Większa czy mniejsza?” od poprzedniej karty. Przy takiej samej wartości gracz typuje jeszcze raz.','Jeśli w jednej rundzie pomylą się wszyscy, powtarzają ją.'],
+ x:{n:'Trzy umiejętności',t:'Krupier może zajrzeć w kartę i podpowiedzieć, co tam jest. Każdy gracz ma trzy umiejętności i każdej może użyć raz w całej grze.',a:[['Jedno pytanie','Gracz zadaje krupierowi jedno pytanie na „tak” lub „nie”, np. „Czy to kier?” albo „Czy to figura?”. Nie może pytać wprost o to, co ma zgadnąć. Krupier odpowiada zgodnie z prawdą.'],['Mina krupiera','Krupier podpowiada bez słów, samą miną albo gestem.'],['Prawda czy ściema','Krupier mówi, co to za karta, ale może blefować.']]},
+ w:'Ostatnia osoba, która została w grze.',
+ i:'<g transform="rotate(-13 40 52)"><rect x="18" y="20" width="42" height="62" rx="6"/><path d="M39 64C24 54 28 42 34 42 38 42 39 46 39 47 39 46 40 42 44 42 50 42 54 54 39 64Z"/></g><g class="b" transform="rotate(12 82 50)"><path d="M69 18H97Q103 18 103 24V74Q103 80 97 80H69"/><path d="M83 36C98 48 95 58 88 58 85 58 83 55 83 54 83 55 81 58 78 58 71 58 68 48 83 36ZM83 54V66M78 66H88"/></g>'},
+{id:'krzeselka',k:'co',n:'Krzesełka z misją',s:'Krzesełka + Przynieś mi',p:'6–12 osób',m:'15 min',
+ l:'Klasyczne krzesełka z haczykiem: zanim usiądziesz, musisz przynieść to, co powie DJ.',
+ r:'krzesła (o jedno mniej niż graczy), muzyka od nas{, shoty|}',
+ z:['Ustawiacie krzesła w kółko, siedzeniami na zewnątrz. Ma być o jedno mniej niż graczy.','Gra muzyka, a wszyscy tańczą dookoła krzeseł.','Muzyka staje i DJ mówi, co trzeba przynieść, np. „skarpetka”, „paragon” albo „coś czerwonego”.','Każdy szuka tej rzeczy, wraca i dopiero z nią w ręku może usiąść. Kto usiądzie bez niej, musi wstać.','Kto zostanie bez krzesła, {pije shota i odpada|odpada}. Zabieracie jedno krzesło i gracie dalej.'],
+ w:'Osoba, która zajmie ostatnie krzesło.',
+ u:'Krzesła muszą być stabilne, a podłoga dookoła pusta. Szklanki zostają na stole.',
+ i:'<rect x="32" y="8" width="44" height="30" rx="6"/><path d="M37 38V54M71 38V54M32 54H76L84 66H24ZM28 66V94M80 66V94M42 66V82M66 66V82"/><g class="b"><path d="M96 36V12L112 8V32"/><circle cx="91" cy="36" r="5"/><circle cx="107" cy="32" r="5"/></g>'},
+{id:'zaminowany-flip-cup',k:'co',n:'Zaminowany Flip Cup',s:'Saper + Flip Cup',p:'10–20 osób',m:'15 min',
+ l:'Trafisz na minę, to ją rozbrój. Cała drużyna czeka, aż obrócisz kubek.',
+ r:'20 kieliszków, 20 plastikowych kubków, stół, woda, {wódka|woda z kwaskiem cytrynowym}',
+ z:['Przed każdą drużyną stoi rząd 10 kieliszków z wodą i {wódką|kwaśną wodą}, a obok każdego pusty plastikowy kubek.','Zawodnik podbiega do stołu i wypija kieliszek w ciemno.','Woda? Odkłada kieliszek, przybija piątkę i sztafeta leci dalej.','{Wódka|Kwaśne}? To mina. Trzeba ją rozbroić: postawić kubek na krawędzi stołu i podbić go palcami tak, żeby wylądował do góry dnem.','Następna osoba rusza dopiero po rozbrojeniu miny.'],
+ w:'Drużyna, która pierwsza przejdzie cały rząd.',
+ i:'<path d="M26 90 38 36H78L90 90Z"/><path d="M30 74H86"/><path d="M58 36C56 22 72 26 78 16"/><g class="b"><path d="M84 11V2M90 14 99 8M91 20H101M78 9 72 3M88 26 94 33"/></g>'},
+{id:'przesluchanie',k:'co',n:'Saper Przesłuchanie',s:'Saper + 7 sekund',p:'10–20 osób',m:'15 min',
+ l:'Kieliszek, proste pytanie i 7 sekund. Nagle nikt nie zna trzech polskich seriali.',
+ r:'20 kieliszków, woda, {wódka|woda z kwaskiem cytrynowym}, śledczy z listą haseł',
+ z:['Każda drużyna ma swój rząd 10 kieliszków z wymieszaną wodą i {wódką|kwaśną wodą}.','Zawodnik podbiega i wypija kieliszek do dna. W tym samym momencie śledczy czyta zadanie, np. „Wymień 3 polskie seriale”, „Podaj 3 imiona na M”, „Wymień 3 marki {piwa|chipsów}”.','Na trzy poprawne odpowiedzi jest równo 7 sekund.','Kto nie zdąży, temu wybucha mina: wskazuje osobę ze swojej drużyny, która pije karnego {shota|kwaśnego shota}. Dopiero potem rusza następna osoba.'],
+ w:'Drużyna, która pierwsza przejdzie cały rząd.',
+ i:'<path d="M60 2V14M36 32C36 20 46 14 60 14S84 20 84 32Z"/><g class="b"><path d="M34 42 18 92M86 42 102 92"/></g><path d="M49 47H72L57 88"/>'},
+{id:'jezioro-labedzie',k:'sh',n:'Jezioro Łabędzie',s:'Taniec {o flaszkę|o nagrodę}, ocenia widownia',p:'2–8 tancerzy',m:'10 min',
+ l:'Od baletu po techno: tańczysz to, co puści DJ. Najlepszy zgarnia {flaszkę|nagrodę}.',
+ r:'wolny parkiet, {flaszka|nagroda, np. wielka czekolada}, muzyka od nas',
+ z:['Na środek wychodzi od dwóch do ośmiu ochotników.','Wszyscy tańczą naraz. Na każdy numer mają 30 sekund, żeby się pokazać, a potem DJ zmienia muzykę. Nikt nie wie wcześniej, co poleci.','Trzeba ruszać się tak, jak gra muzyka: do „Jeziora łabędziego” balet, a do techno, rocka czy disco polo już zupełnie inaczej.','Na koniec widownia ocenia każdego brawami i krzykiem. Najgłośniejsza reakcja wygrywa.'],
+ w:'Ulubieniec widowni. {Flaszka|Nagroda} jest jego.',
+ i:'<path d="M18 25 31 22C39 21 41 28 38 37 34 50 20 54 20 69 20 82 38 89 62 89 90 89 108 74 115 44 107 53 100 53 95 48 90 57 82 57 76 52 70 60 58 58 42 66 37 57 49 47 49 31 49 15 42 6 33 7 26 8 24 13 26 18Z"/><path d="M52 73C68 78 86 72 96 60M34 14V14.1"/><g class="b"><path d="M6 94Q14 88 22 94T38 94T54 94T70 94T86 94T102 94T114 91"/></g>'},
+{id:'urwany-refren',k:'sh',o:1,n:'Urwany refren',s:'Dokończ piosenkę, zawsze bez alkoholu',p:'od 8 osób',m:'15 min',
+ l:'DJ ucina muzykę w środku refrenu, a Wy śpiewacie dalej. Potem muzyka wraca i wszystko wychodzi na jaw.',
+ r:'muzyka od nas, przyda się mikrofon',
+ z:['Dzielicie się na dwie drużyny, np. dziewczyny na chłopaków albo lewa strona sali na prawą.','DJ puszcza znany numer i w środku refrenu ścisza muzykę. Drużyna, której kolej, śpiewa dalej sama.','Po chwili muzyka wraca. Za dobre słowa jest 1 punkt, a jeśli drużyna trafiła też w tempo, dostaje 2 punkty.','Jeśli się pomyli albo zamilknie, rywale mogą dokończyć za nią i przejąć 1 punkt.','Z każdą rundą cisza trwa dłużej: najpierw jeden wers, potem dwa, a potem cały refren.','Finał za 3 punkty to mashup: lecą dwa numery naraz i każda drużyna dośpiewuje swój.'],
+ w:'Drużyna, która zbierze więcej punktów. Przegrani śpiewają na głos refren, który wybiorą zwycięzcy.',
+ i:'<g transform="rotate(32 46 50)"><rect x="32" y="4" width="28" height="34" rx="14"/><path d="M32 22H60M36 44H56L52 94H40Z"/></g><g class="b"><path d="M88 34V10L106 6V30"/><circle cx="83" cy="34" r="5"/><circle cx="101" cy="30" r="5"/><path d="M74 72V72.1M90 72V72.1M106 72V72.1"/></g>'},
+{id:'jaka-to-melodia',k:'sh',n:'Jaka to melodia?',s:'Zgadnij tytuł po kilku sekundach',p:'od 6 osób',m:'15 min',
+ l:'Kilka sekund numeru i wyścig po czapkę. Kto złapie ją pierwszy, ten podaje tytuł.',
+ r:'krzesło, czapka, muzyka od nas{, shoty|}',
+ z:['Dzielicie się na drużyny, od dwóch do czterech. Na środku parkietu stoi krzesło, a na nim leży czapka.','Do każdego numeru drużyna wystawia jedną osobę. Wszyscy zawodnicy stają w tej samej odległości od czapki.','DJ puszcza fragment numeru. Kto zna tytuł, biegnie po czapkę.','Pierwsza osoba z czapką ma 5 sekund, żeby podać tytuł. Dobra odpowiedź to 1 punkt dla drużyny.','{Kto się pomyli, pije shota, a szansę dostają rywale.|Jeśli się pomyli, szansę dostają rywale.}','Gracie trzy rundy po 5 numerów, a fragmenty są coraz krótsze: 10 sekund, potem 5, a na koniec tylko 2.'],
+ w:'Drużyna, która zbierze najwięcej punktów.',
+ i:'<circle cx="50" cy="52" r="41"/><circle cx="50" cy="52" r="19"/><path d="M20 52A30 30 0 0 1 50 22M80 52A30 30 0 0 1 50 82M44 47C44 39 57 39 57 47 57 52 50 51 50 57M50 63V63.1"/><g class="b"><circle cx="106" cy="14" r="6"/><path d="M106 20V54L88 70"/></g>'}
+];
+const $=i=>document.getElementById(i),by=Object.assign(Object.create(null),Object.fromEntries(G.map(g=>[g.id,g])));
+const T=(s,v)=>s.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,a,b)=>v==='a'?a:b);
+const neon=g=>`<svg class="neon" viewBox="0 0 120 100" aria-hidden="true"><g class="h1">${g.i}</g><g class="h2">${g.i}</g><g class="t">${g.i}</g></svg>`;
+const ICX='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3 17 17M17 3 3 17"/></svg>';
+const FIELDS=['fName','fDate','fPpl','fNote'],KEY='djroad-gry';
+let S={mode:'a',cat:'',picks:[],f:{}},cur=null,curV='a';
+const pick=id=>S.picks.find(p=>p.id===id);
+const names=v=>v==='a'?'z alkoholem':'bez alkoholu';
+const gier=n=>n===1?'gra':(n%10>1&&n%10<5&&(n%100<12||n%100>14))?'gry':'gier';
+
+$('chips').innerHTML='<button data-c="">Wszystkie</button>'+Object.entries(CATS).map(([k,n])=>`<button class="${k}" data-c="${k}">${n}</button>`).join('');
+$('grid').innerHTML=G.map(g=>`<li class="card ${g.k}" data-id="${g.id}"><button class="open" data-open="${g.id}">${neon(g)}<span><h3></h3><small></small></span></button><button class="add" data-add="${g.id}"><svg class="n" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3V17M3 10H17"/></svg><svg class="y" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11 8 16 17 5"/></svg></button></li>`).join('');
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+function paint(){
+  for(const b of $('mode').children)b.setAttribute('aria-pressed',b.dataset.v===S.mode);
+  for(const b of $('chips').children)b.setAttribute('aria-pressed',b.dataset.c===S.cat);
+  for(const c of $('grid').children){
+    const g=by[c.dataset.id],p=pick(g.id),v=p?p.v:S.mode;
+    c.hidden=!!S.cat&&g.k!==S.cat;c.classList.toggle('on',!!p);
+    c.querySelector('h3').textContent=T(g.n,v);
+    c.querySelector('small').textContent=p?'W zestawie\n'+names(p.v):g.p+'\n'+g.m;
+    const a=c.querySelector('.add');a.setAttribute('aria-pressed',!!p);a.setAttribute('aria-label',(p?'Usuń z zestawu: ':'Dodaj do zestawu: ')+T(g.n,v));
+  }
+  const n=S.picks.length;$('dock').hidden=!n;$('count').textContent=n?`${n} ${gier(n)} w zestawie`:'';
+  message();save();
+}
+function toggle(id,v){pick(id)?S.picks=S.picks.filter(p=>p.id!==id):S.picks.push({id,v:by[id].o?'b':v});paint()}
+function message(){
+  const f=S.f,d=(f.fDate||'').split('-').reverse().join('.');
+  const more=[['Imię',f.fName],['Data',d],['Liczba osób',f.fPpl],['Uwagi',f.fNote]].filter(x=>x[1]).map(x=>x.join(': '));
+  $('msg').value=['Cześć! Wybraliśmy gry na imprezę:',...S.picks.map((p,i)=>`${i+1}. ${T(by[p.id].n,p.v)} (${names(p.v)})`),...(more.length?['',...more]:[])].join('\n');
+}
+function drawGame(){
+  const g=cur,v=curV,p=pick(g.id),d=$('game'),next=G[(G.indexOf(g)+1)%G.length];
+  d.className=g.k;
+  d.innerHTML=`<button class="x" data-close aria-label="Zamknij">${ICX}</button>
+  <div class="top bricks lit">${neon(g)}<h2 id="gName">${T(g.n,v)}</h2><p>${T(g.l,v)}</p>
+  ${g.o?'<p><b>Ta gra jest zawsze bez alkoholu.</b></p>':`<div class="seg" role="group" aria-label="Wersja gry"><button data-gv="a" aria-pressed="${v==='a'}">Z alkoholem 18+</button><button data-gv="b" aria-pressed="${v==='b'}">Bez alkoholu</button></div>`}</div>
+  <div class="in"><dl><dt>Dla ilu</dt><dd>${g.p}</dd><dt>Czas</dt><dd>ok. ${g.m}</dd><dt>Potrzebne</dt><dd>${T(g.r,v)}</dd></dl>
+  <ol>${g.z.map(s=>`<li>${T(s,v)}</li>`).join('')}</ol>
+  ${g.x?`<div><h3>${g.x.n}</h3><p>${T(g.x.t,v)}</p><ul class="sk">${g.x.a.map(([a,b])=>`<li><b>${a}</b>${T(b,v)}</li>`).join('')}</ul></div>`:''}
+  <div><h3>Kto wygrywa</h3><p>${T(g.w,v)}</p></div>
+  ${g.u?`<div><h3>${g.ul||'Ważne'}</h3><p>${T(g.u,v)}</p></div>`:''}</div>
+  <div class="act"><button class="main${p?' rm':''}" data-gadd>${p?'Usuń z zestawu':'Dodaj do zestawu'}</button><button class="nx" data-next="${next.id}">Następna gra</button></div>`;
+}
+function openGame(id){cur=by[id];curV=pick(id)?.v||(cur.o?'b':S.mode);drawGame();const d=$('game');if(!d.open)d.showModal();d.scrollTop=0}
+function route(){const id=location.hash.slice(1);if(by[id])openGame(id);else if($('game').open)$('game').close()}
+function drawList(){
+  $('picks').innerHTML=S.picks.map(p=>`<li><b>${T(by[p.id].n,p.v)}</b>${by[p.id].o?'<span class="note">bez alkoholu</span>':`<button data-sw="${p.id}" aria-label="Zmień wersję, teraz ${names(p.v)}">${names(p.v)}</button>`}<button class="del" data-del="${p.id}" aria-label="Usuń ${T(by[p.id].n,p.v)}">${ICX}</button></li>`).join('');
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');
+  if(e.target.nodeName==='DIALOG'){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();return}
+  if(!b)return;const d=b.dataset;
+  if(d.v){S.mode=d.v;paint()}
+  else if('c' in d){S.cat=d.c;paint()}
+  else if(d.open)location.hash===('#'+d.open)?openGame(d.open):location.hash=d.open;
+  else if(d.next)location.hash=d.next;
+  else if(d.add)toggle(d.add,S.mode);
+  else if('close' in d)b.closest('dialog').close();
+  else if(d.gv){curV=d.gv;const p=pick(cur.id);if(p)p.v=curV;const y=$('game').scrollTop;drawGame();$('game').scrollTop=y;$('game').querySelector(`[data-gv=${curV}]`).focus({preventScroll:true});paint()}
+  else if('gadd' in d){toggle(cur.id,curV);const y=$('game').scrollTop;drawGame();$('game').scrollTop=y;$('game').querySelector('[data-gadd]').focus({preventScroll:true})}
+  else if(d.sw){const p=pick(d.sw);p.v=p.v==='a'?'b':'a';paint();drawList();$('picks').querySelector(`[data-sw="${d.sw}"]`).focus()}
+  else if(d.del){toggle(d.del);drawList();if(!S.picks.length)$('list').close()}
+  else if(b.id==='showList'){drawList();$('copied').textContent='Skopiuj wiadomość i wklej ją nam na Instagramie albo tam, gdzie już piszemy.';$('list').showModal();$('list').scrollTop=0}
+  else if(b.id==='copy'){
+    try{await navigator.clipboard.writeText($('msg').value);$('copied').textContent='Skopiowane. Teraz wklej wiadomość do rozmowy z nami.'}
+    catch{$('msg').focus();$('msg').select();$('copied').textContent='Tekst jest zaznaczony. Przytrzymaj go i wybierz „Kopiuj”.'}
+  }
+});
+$('game').addEventListener('close',()=>{if(by[location.hash.slice(1)])location.hash='wszystkie-gry'});
+for(const i of FIELDS)$(i).addEventListener('input',()=>{S.f[i]=$(i).value.trim();message();save()});
+addEventListener('hashchange',route);
+function start(d){
+  let o=d&&d.picks?d:null;
+  if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(o&&Array.isArray(o.picks)){S={mode:o.mode==='b'?'b':'a',cat:CATS[o.cat]?o.cat:'',picks:o.picks.filter(p=>by[p.id]).map(p=>({id:p.id,v:p.v==='b'?'b':'a'})),f:o.f||{}};for(const i of FIELDS)$(i).value=S.f[i]||''}
+  paint();route();
+}
+start();
+}
+</script>
+</body>
+</html>
